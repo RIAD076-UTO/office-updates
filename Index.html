@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updates Tracker</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .instructions {
+            background-color: #e1f5fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #2c3e50;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .entry-form {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px;
+            background-color: #2ecc71;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Team Work Updates Tracker</h1>
+            <p class="description">A shared space for tracking daily office work updates</p>
+        </header>
+        
+        <div class="instructions">
+            <p><strong>Instructions:</strong> Add your daily work updates using the form below. All data is saved automatically in your browser. Use the "Export to CSV" button to download the data for reporting.</p>
+            <p><strong>How to use:</strong> Save this HTML file to your computer and open it in a browser. Alternatively, host it on your company intranet or shared network drive.</p>
+        </div>
+        
+        <div class="entry-form">
+            <h2>Add New Entry</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="form-group">
+                    <label for="project">Project/Department</label>
+                    <input type="text" id="project" placeholder="Project or department name">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="tasks">Tasks Completed</label>
+                <textarea id="tasks" placeholder="List the tasks you completed today"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="hours">Hours Worked</label>
+                    <input type="number" id="hours" placeholder="Number of hours" min="0" max="24" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="Completed">Completed</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Blocked">Blocked</option>
+                        <option value="Not Started">Not Started</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">Notes / Next Steps</label>
+                <textarea id="notes" placeholder="Any notes or next steps"></textarea>
+            </div>
+            
+            <button class="btn btn-primary" id="add-entry">Add Entry</button>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="export-btn">Export to CSV</button>
+            <button class="btn btn-danger" id="clear-all">Clear All Data</button>
+        </div>
+        
+        <div class="table-container">
+            <h2>Work Updates</h2>
+            <table id="updates-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Project/Department</th>
+                        <th>Tasks Completed</th>
+                        <th>Hours</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data will be inserted here dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Data saved successfully!
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbyOqUhn-rqShLCIMU4kTaTiSZc99e8LfUYKD91yjH0T_GMHdwXWRGzl-FJ2FnkWOFB2/exec"; // <-- put your Google Apps Script Web App URL here
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Set default date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').value = today;
+
+    // Load saved data from Google Sheets
+    loadTableData();
+
+    // Add entry button event
+    document.getElementById('add-entry').addEventListener('click', function() {
+        addEntry();
+    });
+});
+
+// Add new entry
+async function addEntry() {
+    const name = document.getElementById('name').value;
+    const date = document.getElementById('date').value;
+    const project = document.getElementById('project').value;
+    const tasks = document.getElementById('tasks').value;
+    const hours = document.getElementById('hours').value;
+    const status = document.getElementById('status').value;
+    const notes = document.getElementById('notes').value;
+
+    if (!name || !date || !tasks) {
+        alert('Please fill in at least Name, Date, and Tasks fields.');
+        return;
+    }
+
+    const entry = { name, date, project, tasks, hours, status, notes };
+
+    // Send to Google Sheets
+    await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(entry),
+        headers: { "Content-Type": "application/json" }
+    });
+
+    loadTableData();
+    clearForm();
+    showNotification('Entry added successfully!');
+}
+
+// Load data from Google Sheets into table
+async function loadTableData() {
+    const tableBody = document.querySelector('#updates-table tbody');
+    tableBody.innerHTML = '';
+
+    const response = await fetch(API_URL);
+    const data = await response.json();
+
+    if (data.length === 0) {
+        const row = document.createElement('tr');
+        row.innerHTML = `<td colspan="8" style="text-align: center;">No entries yet.</td>`;
+        tableBody.appendChild(row);
+        return;
+    }
+
+    data.forEach((entry) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${escapeHtml(entry.name)}</td>
+            <td>${formatDate(entry.date)}</td>
+            <td>${escapeHtml(entry.project)}</td>
+            <td>${escapeHtml(entry.tasks)}</td>
+            <td>${entry.hours}</td>
+            <td>${entry.status}</td>
+            <td>${escapeHtml(entry.notes)}</td>
+            <td>—</td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+// Clear form after submission
+function clearForm() {
+    document.getElementById('name').value = '';
+    document.getElementById('project').value = '';
+    document.getElementById('tasks').value = '';
+    document.getElementById('hours').value = '';
+    document.getElementById('status').value = 'Completed';
+    document.getElementById('notes').value = '';
+}
+
+// Helper functions
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString(undefined, options);
+}
+
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.style.display = 'block';
+
+    setTimeout(() => {
+        notification.style.display = 'none';
+    }, 3000);}
+</script>
+</body>
+</html>
